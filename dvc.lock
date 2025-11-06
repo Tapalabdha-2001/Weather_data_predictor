@@ -1,0 +1,61 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/weather_data.csv
+      hash: md5
+      md5: 4aa51b2bb76b45b2000ce71517a0fd1e
+      size: 673781
+    - path: params.yaml
+      hash: md5
+      md5: f024ec5110c3d8fc6d0ca9cd0c165bdf
+      size: 215
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 04afb0f1d313a94ad250b2511d4325dc
+      size: 1024
+    outs:
+    - path: data/processed.csv
+      hash: md5
+      md5: aa701c5e87fe84eece0af416e745af73
+      size: 642013
+  train:
+    cmd: python src/train_model.py
+    deps:
+    - path: data/processed.csv
+      hash: md5
+      md5: aa701c5e87fe84eece0af416e745af73
+      size: 642013
+    - path: params.yaml
+      hash: md5
+      md5: f024ec5110c3d8fc6d0ca9cd0c165bdf
+      size: 215
+    - path: src/train_model.py
+      hash: md5
+      md5: d1c801f81ed4ef2860d837c227e74d3a
+      size: 1161
+    outs:
+    - path: metrics/results.json
+      hash: md5
+      md5: 9e500aa2779b2c80bbbcb73861aff497
+      size: 65
+    - path: models/best_model.pkl
+      hash: md5
+      md5: 3ee388a9487695504d20474dce74f087
+      size: 8482458
+  evaluate:
+    cmd: python src/evaluate_model.py
+    deps:
+    - path: data/processed.csv
+      hash: md5
+      md5: aa701c5e87fe84eece0af416e745af73
+      size: 642013
+    - path: models/best_model.pkl
+      hash: md5
+      md5: 3ee388a9487695504d20474dce74f087
+      size: 8482458
+    - path: src/evaluate_model.py
+      hash: md5
+      md5: 55dccb62f23ec95111c4b4bb877be476
+      size: 447

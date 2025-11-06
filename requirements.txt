@@ -1,0 +1,13 @@
+pandas==2.2.3
+numpy>=1.26.4
+pyyaml>=6.0
+matplotlib>=3.8
+seaborn>=0.13
+scikit-learn>=1.5
+xgboost>=2.1
+lightgbm>=4.3
+catboost>=1.2
+streamlit>=1.38
+dvc>=3.48
+dvc-gdrive>=3.0
+joblib>=1.4
