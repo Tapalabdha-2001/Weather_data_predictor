@@ -12,10 +12,13 @@ st.write("Upload your dataset and provide details to get an AI-based prognosis p
 uploaded_file = st.file_uploader("📂 Upload your dataset (CSV)", type=["csv"])
 
 if uploaded_file is not None:
-    df = pd.read_csv(uploaded_file)
-
-    st.success("✅ Dataset uploaded successfully!")
-    st.write("**Dataset Preview:**")
+    try:
+        df = pd.read_csv(uploaded_file)
+        st.success("✅ Dataset uploaded successfully!")
+        st.write("**Dataset Preview:**")
+    except Exception as e:
+        st.error(f"❌ Error reading file: {e}")
+        st.stop()
 
     # --- Train Model Automatically ---
     with st.spinner("Training model... Please wait."):
