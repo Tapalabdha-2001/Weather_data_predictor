@@ -1,0 +1,17 @@
+split:
+  test_size: 0.2
+
+model:
+  n_estimators: 100
+
+symptoms:
+  - nausea
+  - joint_pain
+  - abdominal_pain
+  - high_fever
+  - chills
+  - fatigue
+  - cough
+  - sore_throat
+  - headache
+  - vomiting
